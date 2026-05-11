@@ -1,3 +1,10 @@
+import sys
+import os
+
+# Ensure the backend directory is on the path so sibling modules resolve
+# correctly both locally and on Vercel serverless.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -12,10 +19,13 @@ app = FastAPI(
     version="1.0.0",
 )
 
-# Allow all origins during development — tighten this for production
+# Allow configured origins; defaults to wildcard for local dev
+_raw_origins = os.environ.get("ALLOWED_ORIGINS", "*")
+_origins = [o.strip() for o in _raw_origins.split(",")] if _raw_origins != "*" else ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
