@@ -1,0 +1,63 @@
+/* Waveform line draw — applied to Plotly SVG path after render */
+@keyframes drawLine {
+  from { stroke-dashoffset: var(--path-length, 10000); }
+  to   { stroke-dashoffset: 0; }
+}
+
+.waveform-draw path.js-line {
+  stroke-dasharray: var(--path-length, 10000);
+  stroke-dashoffset: var(--path-length, 10000);
+  animation: drawLine 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Typewriter cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent-teal);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+/* Skeleton pulse for loading state */
+@keyframes skeletonPulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.8; }
+}
+
+.skeleton-pulse {
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+  background: var(--bg-elevated);
+  border-radius: 8px;
+}
+
+/* Nyquist warning shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Scheme button pulse ring */
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 212, 170, 0.5); }
+  70%  { box-shadow: 0 0 0 10px rgba(0, 212, 170, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 212, 170, 0); }
+}
+
+.scheme-pulse {
+  animation: pulseRing 0.5s ease-out;
+}
